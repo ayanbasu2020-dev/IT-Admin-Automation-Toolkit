@@ -1,0 +1,60 @@
+name: PowerShell Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate PowerShell Scripts
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell Syntax
+        shell: pwsh
+        run: |
+          $scripts = @(Get-ChildItem -Path scripts -Filter *.ps1 -Recurse)
+
+          if ($scripts.Count -eq 0) {
+              throw "No PowerShell scripts found."
+          }
+
+          $failed = $false
+
+          foreach ($script in $scripts) {
+              Write-Host "Validating $($script.Name)"
+
+              $tokens = $null
+              $errors = $null
+
+              [System.Management.Automation.Language.Parser]::ParseFile(
+                  $script.FullName,
+                  [ref]$tokens,
+                  [ref]$errors
+              ) | Out-Null
+
+              if ($errors.Count -gt 0) {
+                  $errors | ForEach-Object {
+                      Write-Host $_.Message
+                  }
+                  $failed = $true
+              }
+              else {
+                  Write-Host "PASSED: $($script.Name)"
+              }
+          }
+
+          if ($failed) {
+              throw "PowerShell validation failed."
+          }
+
+          Write-Host "All scripts passed syntax validation."
