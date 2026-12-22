@@ -1,4 +1,5 @@
 # IT Admin Automation Toolkit
+![PowerShell Validation](https://github.com/ayanbasu2020-dev/IT-Admin-Automation-Toolkit/actions/workflows/powershell-validation.yml/badge.svg)
 
 An open-source PowerShell automation toolkit designed
 to simplify enterprise IT administration, infrastructure
