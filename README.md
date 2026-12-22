@@ -1,2 +1,64 @@
-# IT-Admin-Automation-Toolkit
-Open-source PowerShell automation toolkit for IT administrators, Active Directory, Microsoft Entra ID, and enterprise infrastructure management.
+# IT Admin Automation Toolkit
+
+An open-source PowerShell automation toolkit designed
+to simplify enterprise IT administration, infrastructure
+management, and identity operations.
+
+## Project Overview
+
+This project aims to reduce repetitive administrative
+tasks through reusable PowerShell scripts and practical
+automation workflows.
+
+## Planned Features
+
+- Active Directory user management
+- Microsoft Entra ID administration
+- Password expiration reporting
+- Account lockout diagnostics
+- Windows system health monitoring
+- Network and DNS troubleshooting
+- Microsoft 365 administration
+- Disk space monitoring
+- Infrastructure reporting
+
+## Target Audience
+
+- IT Support Engineers
+- System Administrators
+- Infrastructure Engineers
+- IAM Professionals
+- Cloud Operations Engineers
+
+## Project Goals
+
+- Reduce manual administrative effort.
+- Improve operational efficiency.
+- Simplify infrastructure troubleshooting.
+- Make IT automation accessible to smaller teams.
+- Encourage open-source collaboration.
+
+## Technologies
+
+- PowerShell
+- Active Directory
+- Microsoft Entra ID
+- Microsoft Graph API
+- Windows Server
+- Microsoft 365
+
+## Project Status
+
+Currently in early-stage development.
+
+Scripts, documentation, testing, and additional
+automation capabilities will be added progressively.
+
+## Contributions
+
+Community feedback, feature requests, and
+contributions are welcome.
+
+## License
+
+This project is licensed under the MIT License.
